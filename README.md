@@ -1,6 +1,6 @@
 # Steam Spotlight
 
-My app helps Steam’s store team decide what games should be on the front page by highlighting games with exceptionally high positive review percentages (above 85%) that offer deep promotional discounts.
+My app helps Steam’s store team decide what games should be on the front page by filtering for recent releases (2020–2024) with strong review momentum, identifying titles with the largest player bases, and scoring critic reception using the Gemini LLM API.
 
 > A course project for **MIST 4600: Computer Programming in Business** at the University of Georgia's Terry College of Business (Fall 2026).
 
@@ -14,14 +14,14 @@ My app answers three questions:
 3. **Sub-question 3:** Players: Which of them have the most players?
 
 ## Data
-The [Steam Games Dataset](https://www.kaggle.com/datasets/artermiloff/steam-games-dataset) on Kaggle, collected in March 2025. The dataset is shared under the MIT License by its creator, artermiloff. This repo uses `steam_games.csv`, a smaller file made for the course: the 1,000 games with the most reviews.
+This project uses `steam_games.csv`, a course-specific subset containing the 1,000 most-reviewed titles from [Steam Games Dataset] on Kaggle (collected in March 2025 and distributed under the MIT License)
 
 ## Built with
 - Python and pandas, in Google Colab
 - My outside tool:Google Gemini API
 
 ## How to run it
-Click Open in Colab above, or open family_game_night_picker.ipynb from this repository in Google Colab.
+Click Open in Colab above, or open Steam_Spotlight.ipynb from this repository in Google Colab.
 Put steam_games.csv (in this repository) in your Google Drive, in the same folder as the notebook.
 Get a free Gemini API key at aistudio.google.com (use a personal Gmail account). In Colab, click the key icon on the left (Secrets), add a secret named GOOGLE_API_KEY with your key as its value, and turn on Notebook access.
 Choose Runtime → Run all. Allow access to Google Drive when Colab asks. The last cell takes about 30 seconds.
