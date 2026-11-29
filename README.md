@@ -17,7 +17,7 @@ The app answers three sub-questions with the data, then puts the answers togethe
 | 2 | **Players:** of those recent releases, which ones have the largest player bases? | Keeps recent releases with at least 80% positive reviews and 2,000,000+ estimated owners, then compares them against the catalog's average owner baseline (pandas) |
 | 3 | **Critics:** what do critics say about the shortlisted games (rave, mixed, or weak)? | Sends each game's text description to Gemini and accepts only three answers: rave, mixed, or weak |
 
-**Together:** the 5 most-reviewed recent blockbusters with large player bases, each with its Gemini critic rating, plus the ones that are best for Steam's front page. Saved to `front_page_picks.csv`[cite: 11, 13].
+**Together:** the 5 most-reviewed recent blockbusters with large player bases, each with its Gemini critic rating, plus the ones that are best for Steam's front page. Saved to `front_page_picks.csv`.
 
 ## Data
 This project uses `steam_games.csv`, a course-specific subset containing the 1,000 most-reviewed titles from [Steam Games Dataset] on Kaggle (collected in March 2025 and distributed under the MIT License)
