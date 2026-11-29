@@ -8,10 +8,16 @@ My app helps Steam’s store team decide what games should be on the front page 
 Steam’s storefront merchandising team must decide which games to feature on the front page to maximize player engagement and store revenue. With thousands of titles on the platform, manually cross-referencing player ratings, active player volume, and live deal or critic data across separate sources is slow and inconsistent. Without an automated ranking tool, high-converting games with strong community momentum or rare price drops can easily be overlooked.
 
 ## What it does
-My app answers three questions:
-1. **Sub-question 1:** Recency: Which recent releases maintains   active momentum?
-2. **Sub-question 2:** Critics: What do critics say about them?
-3. **Sub-question 3:** Players: Which of them have the most players?
+
+The app answers three sub-questions with the data, then puts the answers together into a shortlist.
+
+| # | Sub-question | How the app answers it |
+|---|---|---|
+| 1 | **Recency:** which recent releases (2020–2024) maintain strong active momentum? | Filters the catalog for games released between 2020 and 2024 and sorts them by total review count to surface the top 5 titles (pandas) |
+| 2 | **Players:** of those recent releases, which ones have the largest player bases? | Keeps recent releases with at least 80% positive reviews and 2,000,000+ estimated owners, then compares them against the catalog's average owner baseline (pandas) |
+| 3 | **Critics:** what do critics say about the shortlisted games (rave, mixed, or weak)? | Sends each game's text description to Gemini and accepts only three answers: rave, mixed, or weak |
+
+**Together:** the 5 most-reviewed recent blockbusters with large player bases, each with its Gemini critic rating, plus the ones that are best for Steam's front page. Saved to `front_page_picks.csv`[cite: 11, 13].
 
 ## Data
 This project uses `steam_games.csv`, a course-specific subset containing the 1,000 most-reviewed titles from [Steam Games Dataset] on Kaggle (collected in March 2025 and distributed under the MIT License)
@@ -27,6 +33,7 @@ Get a free Gemini API key at aistudio.google.com (use a personal Gmail account).
 Choose Runtime → Run all. Allow access to Google Drive when Colab asks. The last cell takes about 30 seconds.
 
 ## Example output
+```text
                   name  release_year  num_reviews_total  pct_pos_total
 9        Apex Legends™          2020             983230             67
 10  Black Myth: Wukong          2024             825621             96
