@@ -20,26 +20,28 @@ The app answers three sub-questions with the data, then puts the answers togethe
 **Together:** the 5 most-reviewed recent blockbusters with large player bases, each with its Gemini critic rating, plus the ones that are best for Steam's front page. Saved to `front_page_picks.csv`.
 
 ## Data
-This project uses `steam_games.csv`, a course-specific subset containing the 1,000 most-reviewed titles from [Steam Games Dataset] on Kaggle (collected in March 2025 and distributed under the MIT License)
+This project uses `steam_games.csv`, a course-specific subset containing the 1,000 most-reviewed titles from the [Steam Games Dataset](https://www.kaggle.com/datasets/artermiloff/steam-games-dataset) on Kaggle (collected in March 2025 and distributed under the MIT License).
 
 ## Built with
 - Python and pandas, in Google Colab
-- My outside tool:Google Gemini API
+- My outside tool: Google Gemini API
 
 ## How to run it
-Click Open in Colab above, or open Steam_Spotlight.ipynb from this repository in Google Colab.
-Put steam_games.csv (in this repository) in your Google Drive, in the same folder as the notebook.
-Get a free Gemini API key at aistudio.google.com (use a personal Gmail account). In Colab, click the key icon on the left (Secrets), add a secret named GOOGLE_API_KEY with your key as its value, and turn on Notebook access.
-Choose Runtime → Run all. Allow access to Google Drive when Colab asks. The last cell takes about 30 seconds.
+1. Click **Open in Colab** above, or open `Steam_Spotlight.ipynb` from this repository in Google Colab.
+2. Put `steam_games.csv` (in this repository) in your Google Drive, in the same folder as the notebook (or let the notebook load it automatically from GitHub).
+3. Get a free Gemini API key at [aistudio.google.com](https://aistudio.google.com) (use a personal Gmail account). In Colab, click the key icon on the left (**Secrets**), add a secret named `GOOGLE_API_KEY` with your key as its value, and turn on **Notebook access**.
+4. Choose **Runtime → Run all**. Allow access to Google Drive when Colab asks. The last cell takes about 30 seconds.
 
 ## Example output
 ```text
-                  name  release_year  num_reviews_total  pct_pos_total
-9        Apex Legends™          2020             983230             67
-10  Black Myth: Wukong          2024             825621             96
-12          ELDEN RING          2022             749606             92
-14      Cyberpunk 2077          2020             729016             85
-15       HELLDIVERS™ 2          2024             716489             76
+Black Myth: Wukong: $59.99, 50,000,000+ owners, critics say unknown
+ELDEN RING: $59.99, 20,000,000+ owners, critics say rave
+Cyberpunk 2077: $59.99, 20,000,000+ owners, critics say mixed
+Baldur's Gate 3: $59.99, 20,000,000+ owners, critics say weak
+Phasmophobia: $19.99, 10,000,000+ owners, critics say mixed
+
+Best for Steam's front page:
+- ELDEN RING
 
 ## AI Use Disclosure
 
