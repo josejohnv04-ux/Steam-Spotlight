@@ -1,5 +1,7 @@
 # Steam Spotlight
 
+**Live Web App:** [Open Steam Spotlight on Streamlit](https://steam-spotlight-vg8sc7vcvrfqb8evysmruh.streamlit.app)
+
 My app helps Steam’s store team decide what games should be on the front page by filtering for recent releases (2020–2024) with strong review momentum, identifying titles with the largest player bases, and scoring critic reception using the Gemini LLM API.
 
 > A course project for **MIST 4600: Computer Programming in Business** at the University of Georgia's Terry College of Business (Fall 2026).
@@ -23,8 +25,9 @@ The app answers three sub-questions with the data, then puts the answers togethe
 This project uses `steam_games.csv`, a course-specific subset containing the 1,000 most-reviewed titles from the [Steam Games Dataset](https://www.kaggle.com/datasets/artermiloff/steam-games-dataset) on Kaggle (collected in March 2025 and distributed under the MIT License).
 
 ## Built with
-- Python and pandas, in Google Colab
-- My outside tool: Google Gemini API
+- Python and pandas, in Google Colab (`Steam_Spotlight.ipynb`)
+- Streamlit and Streamlit Community Cloud (`app.py`)
+- My outside tool: Google Gemini API (`google-genai`)
 
 ## How to run it
 1. Click **Open in Colab** above, or open `Steam_Spotlight.ipynb` from this repository in Google Colab.
