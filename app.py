@@ -81,15 +81,19 @@ class FrontPagePick:
         return f"**{self.name}**: {cost} · {self.owners:,}+ owners · critics say `{self.tone}`"
 
 def get_critic_tone(client, review_text):
-    time.sleep(2)
+    time.sleep(4)
     if pd.isna(review_text) or str(review_text).strip() == "":
         return "unknown"
     prompt = f"What do critics say about this game? Answer with one word: rave, mixed, or weak. Text: {review_text}"
-    response = client.models.generate_content(
-        model="gemini-flash-lite-latest", contents=prompt
-    )
-    answer = response.text.strip().lower().strip(".")
-    return answer if answer in TONES else "unknown"
+    try:
+        response = client.models.generate_content(
+            model="gemini-3.5-flash-lite", contents=prompt
+        )
+        answer = response.text.strip().lower().strip(".")
+        return answer if answer in TONES else "unknown"
+    except Exception as e:
+        st.warning(f"Gemini API notice: {e}")
+        return "unknown"
 
 if st.button("Run Gemini Critic Shortlist (Top 5)", type="primary"):
     if "GOOGLE_API_KEY" not in st.secrets:
